@@ -40,9 +40,9 @@ class PawPlanState extends ChangeNotifier {
 
   Future<void> initialize() async {
     final snapshot = await _storage.loadOrSeed();
-    _pets = snapshot.pets;
-    _tasks = snapshot.tasks;
-    _familyMembers = snapshot.familyMembers;
+    _pets = List<Pet>.from(snapshot.pets);
+    _tasks = List<CareTask>.from(snapshot.tasks);
+    _familyMembers = List<FamilyMember>.from(snapshot.familyMembers);
     _streakData = snapshot.streakData;
     _isLoaded = true;
     notifyListeners();
