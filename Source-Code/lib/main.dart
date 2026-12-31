@@ -1,28 +1,22 @@
 import 'package:flutter/material.dart';
+
+import 'screens/home_shell.dart';
+import 'services/storage_service.dart';
+import 'state/pawplan_state.dart';
 import 'theme/app_theme.dart';
-import 'screens/splash_screen.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const PawPlanApp());
+  final storage = await StorageService.create();
+  final state = PawPlanState(storage);
+  await state.initialize();
+  runApp(PawPlanApp(state: state));
 }
 
-class PawPlanApp extends StatefulWidget {
-  const PawPlanApp({super.key});
+class PawPlanApp extends StatelessWidget {
+  final PawPlanState state;
 
-  @override
-  State<PawPlanApp> createState() => _PawPlanAppState();
-}
-
-class _PawPlanAppState extends State<PawPlanApp> {
-  ThemeMode _themeMode = ThemeMode.light;
-
-  void toggleTheme() {
-    setState(() {
-      _themeMode =
-          _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
-    });
-  }
+  const PawPlanApp({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -31,8 +25,8 @@ class _PawPlanAppState extends State<PawPlanApp> {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      themeMode: _themeMode,
-      home: SplashScreen(onToggleTheme: toggleTheme),
+      themeMode: ThemeMode.system,
+      home: HomeShell(state: state),
     );
   }
 }
